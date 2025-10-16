@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Partenaires - WinPass Tunisia</title>
+  <meta name="description" content="Découvrez tous nos partenaires en Tunisie et profitez de réductions exclusives avec votre carte WinPass.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* -------------------------
+       Reset & Fonts
+       ------------------------- */
+    :root{
+      --accent1: #0ea5a4; /* turquoise */
+      --accent2: #f0b429; /* gold */
+      --red-tunisia: #E70013;
+      --dark: #0b1320;
+      --muted: #6b7280;
+      --white: #fff;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 20px rgba(11,19,32,0.08);
+      --shadow-2: 0 10px 30px rgba(11,19,32,0.12);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--dark);
+      background:linear-gradient(180deg,#f7fbfb,#f3f6f7);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* -------------------------
+       Header
+       ------------------------- */
+    header{
+      position:fixed;left:0;right:0;top:0;height:72px;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 5%;background:rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      box-shadow:var(--shadow);
+      z-index:1000;
+    }
+    .logo{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--dark)}
+    .logo i{color:var(--accent1);font-size:20px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav a.active{color:var(--dark);background:rgba(11,19,32,0.03)}
+    .btn-login{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:var(--white);padding:8px 16px;border-radius:10px;font-weight:700}
+    .menu-toggle{display:none;font-size:20px;color:var(--dark);cursor:pointer}
+
+    /* -------------------------
+       Mobile Menu Overlay
+       ------------------------- */
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-menu {
+      background: var(--white);
+      width: 85%;
+      max-width: 320px;
+      border-radius: var(--radius);
+      padding: 30px;
+      transform: translateY(30px);
+      transition: transform 0.3s ease;
+      box-shadow: var(--shadow-2);
+    }
+    .mobile-menu-overlay.active .mobile-menu {
+      transform: translateY(0);
+    }
+    .mobile-menu-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+    .mobile-menu .btn-login {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* -------------------------
+       Main Content
+       ------------------------- */
+    main {
+      margin-top: 72px;
+      padding: 40px 5%;
+      min-height: calc(100vh - 72px);
+    }
+
+    /* -------------------------
+       Filter Section
+       ------------------------- */
+    .filter-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    .filter-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark);
+      text-align: center;
+    }
+    .filter-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .filter-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-control label {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.9rem;
+    }
+    .filter-control select {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(11,19,32,0.1);
+      background: var(--white);
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    .location-filter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(14,165,164,0.1);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .location-filter i {
+      color: var(--accent1);
+      font-size: 1.2rem;
+    }
+    .location-filter span {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .location-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      background: #ccc;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .toggle-switch.active {
+      background: var(--accent1);
+    }
+    .toggle-slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+    .toggle-switch.active .toggle-slider {
+      transform: translateX(24px);
+    }
+    .radius-control {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .radius-control input[type="range"] {
+      flex: 1;
+    }
+    .radius-value {
+      min-width: 50px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--accent1);
+    }
+
+    /* -------------------------
+       Partners Grid
+       ------------------------- */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .partner-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .partner-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-2);
+    }
+    .partner-image {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+    .partner-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .partner-card:hover .partner-image img {
+      transform: scale(1.05);
+    }
+    .partner-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--red-tunisia);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .partner-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .partner-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+    .partner-category {
+      display: inline-block;
+      background: rgba(14,165,164,0.1);
+      color: var(--accent1);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .partner-description {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .partner-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .partner-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .partner-location i {
+      color: var(--accent1);
+    }
+    .partner-discount {
+      font-weight: 700;
+      color: var(--red-tunisia);
+      font-size: 1.1rem;
+    }
+    .partner-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .partner-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .partner-btn-primary {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: white;
+    }
+    .partner-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(14,165,164,0.3);
+    }
+    .partner-btn-secondary {
+      background: rgba(11,19,32,0.05);
+      color: var(--dark);
+      border: 1px solid rgba(11,19,32,0.1);
+    }
+    .partner-btn-secondary:hover {
+      background: rgba(11,19,32,0.1);
+    }
+
+    /* -------------------------
+       No Results
+       ------------------------- */
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .no-results i {
+      font-size: 4rem;
+      color: rgba(11,19,32,0.1);
+      margin-bottom: 20px;
+    }
+    .no-results h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    /* -------------------------
+       Footer
+       ------------------------- */
+    footer{background:linear-gradient(180deg,#031627 0%, #04293a 100%);color:#d6e6ea;padding:48px 5%}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;max-width:1200px;margin:0 auto}
+    .footer h4{color:#fff;margin-bottom:12px}
+    .footer p, .footer li{color:#b8cbd1;font-size:0.95rem}
+    .footer a{color:#cfeaf1}
+    .socials{display:flex;gap:8px;margin-top:12px}
+    .socials a{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.06);display:inline-flex;align-items:center;justify-content:center;color:#fff}
+    .copy{margin-top:20px;text-align:center;color:#97b9c4;font-size:0.95rem}
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media (max-width:992px){
+      .filter-controls {
+        grid-template-columns: 1fr;
+      }
+      .partners-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+    @media (max-width:768px){
+      .menu-toggle{display:block}
+      nav a{display:none}
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width:576px){
+      .filter-section {
+        padding: 16px;
+      }
+      .partner-content {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-passport"></i>
+      <div>
+        <div style="font-size:0.85rem;color:var(--muted)">WinPass</div>
+        <div style="font-weight:800;color:var(--dark)">Tunisia</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/index.html">Accueil</a>
+      <a href="/partners.html" class="active">Partenaires</a>
+      <a href="/map.html">Carte</a>
+      <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-menu">
+      <i class="fas fa-times mobile-menu-close" id="mobileMenuClose"></i>
+      <a href="/index.html">Accueil</a>
+      <a href="/partners.html" class="active">Partenaires</a>
+      <a href="/map.html">Carte</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Filter Section -->
+    <section class="filter-section">
+      <h2 class="filter-title">Filtrer les partenaires</h2>
+      
+      <div class="filter-controls">
+        <div class="filter-control">
+          <label for="cityFilter">Ville</label>
+          <select id="cityFilter">
+            <option value="Toutes">Toutes les villes</option>
+            <option value="Tunis">Tunis</option>
+            <option value="Sousse">Sousse</option>
+            <option value="Sfax">Sfax</option>
+            <option value="Djerba">Djerba</option>
+            <option value="Nabeul">Nabeul</option>
+            <option value="Bizerte">Bizerte</option>
+            <option value="Monastir">Monastir</option>
+            <option value="Mahdia">Mahdia</option>
+            <option value="Hammamet">Hammamet</option>
+            <option value="Kairouan">Kairouan</option>
+            <option value="Tozeur">Tozeur</option>
+            <option value="Gabès">Gabès</option>
+            <option value="Gafsa">Gafsa</option>
+            <option value="Béja">Béja</option>
+            <option value="Jendouba">Jendouba</option>
+            <option value="Kasserine">Kasserine</option>
+            <option value="Siliana">Siliana</option>
+            <option value="Le Kef">Le Kef</option>
+            <option value="Zaghouan">Zaghouan</option>
+          </select>
+        </div>
+        
+        <div class="filter-control">
+          <label for="categoryFilter">Catégorie</label>
+          <select id="categoryFilter">
+            <option value="Toutes">Toutes les catégories</option>
+            <option value="restaurants">Restaurants</option>
+            <option value="hotels">Hôtels</option>
+            <option value="spas">Spas & Bien-être</option>
+            <option value="shops">Boutiques</option>
+            <option value="activities">Activités & Loisirs</option>
+            <option value="transport">Transport</option>
+            <option value="health">Santé</option>
+            <option value="services">Services</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="location-filter">
+        <i class="fas fa-location-dot"></i>
+        <span>Recherche par position</span>
+        <div class="location-toggle">
+          <div class="toggle-switch" id="locationToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="radius-control" id="radiusControl" style="display: none;">
+        <label for="radiusRange">Rayon de recherche</label>
+        <input type="range" id="radiusRange" min="1" max="5" value="3" step="0.5">
+        <div class="radius-value"><span id="radiusValue">3</span> km</div>
+      </div>
+    </section>
+
+    <!-- Partners Grid -->
+    <section>
+      <div class="partners-grid" id="partnersGrid">
+        <!-- Partners will be dynamically loaded here -->
+      </div>
+      
+      <div class="no-results" id="noResults" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h3>Aucun partenaire trouvé</h3>
+        <p>Veuillez essayer d'autres filtres ou élargir votre zone de recherche.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid footer">
+      <div>
+        <h4>À propos de WinPass</h4>
+        <p>WinPass Tunisia offre une carte de réduction destinée aux voyageurs souhaitant profiter des meilleurs établissements en Tunisie — hôtels, restaurants, spas et loisirs.</p>
+        <div class="socials" aria-label="Réseaux sociaux">
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Liens rapides</h4>
+        <ul style="list-style:none;padding:0">
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Nos partenaires</a></li>
+          <li><a href="#">Devenir partenaire</a></li>
+          <li><a href="#">Boutique</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul style="list-style:none;padding:0">
+          <li><i class="fas fa-map-marker-alt"></i>&nbsp; Avenue Habib Bourguiba, Tunis</li>
+          <li><i class="fas fa-phone"></i>&nbsp; +216 71 123 456</li>
+          <li><i class="fas fa-envelope"></i>&nbsp; contact@winpass.tn</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copy">
+      &copy; <span id="year"></span> WinPass Tunisia — Tous droits réservés.
+    </div>
+  </footer>
+
+  <script>
+    // Sample partner data
+    const partnersData = [
+      {
+        id: 1,
+        name: "Restaurant Dar El Jeld",
+        category: "restaurants",
+        city: "Tunis",
+        description: "Cuisine raffinée dans un palais historique, saveurs tunisiennes authentiques.",
+        discount: "-20%",
+        image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.8025,
+        lng: 10.1801
+      },
+      {
+        id: 2,
+        name: "Hôtel Carthage Thalasso",
+        category: "hotels",
+        city: "Tunis",
+        description: "Luxe et tradition en plein cœur de Tunis — chambres élégantes et service 5★.",
+        discount: "-15%",
+        image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.8578,
+        lng: 10.3248
+      },
+      {
+        id: 3,
+        name: "Spa Les Bains d'Orient",
+        category: "spas",
+        city: "Sousse",
+        description: "Expérience bien-être traditionnelle — hammam, massages et soins thalasso.",
+        discount: "-30%",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 35.8256,
+        lng: 10.6369
+      },
+      {
+        id: 4,
+        name: "Parc Carthage Land",
+        category: "activities",
+        city: "Tunis",
+        description: "Parc d'attractions familial avec manèges et spectacles pour tous les âges.",
+        discount: "-25%",
+        image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.8667,
+        lng: 10.3167
+      },
+      {
+        id: 5,
+        name: "Restaurant La Dèche",
+        category: "restaurants",
+        city: "Sfax",
+        description: "Spécialités de fruits de mer frais dans un cadre élégant avec vue sur la mer.",
+        discount: "-15%",
+        image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 34.7406,
+        lng: 10.7603
+      },
+      {
+        id: 6,
+        name: "Hôtel Sindbad",
+        category: "hotels",
+        city: "Djerba",
+        description: "Séjour en bord de mer avec piscine et vue sur la Méditerranée.",
+        discount: "-20%",
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 33.8869,
+        lng: 10.8535
+      },
+      {
+        id: 7,
+        name: "Souk des Artisans",
+        category: "shops",
+        city: "Nabeul",
+        description: "Boutique d'artisanat local avec poteries, tapis et objets traditionnels.",
+        discount: "-10%",
+        image: "https://images.unsplash.com/photo-1590595168843-3a3a9a5c7e1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.4545,
+        lng: 10.7377
+      },
+      {
+        id: 8,
+        name: "Clinique El Manar",
+        category: "health",
+        city: "Tunis",
+        description: "Centre médical multidisciplinaire avec consultations spécialisées.",
+        discount: "-25%",
+        image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.8065,
+        lng: 10.1815
+      },
+      {
+        id: 9,
+        name: "Location Voitures Tunis",
+        category: "transport",
+        city: "Tfax",
+        description: "Location de voitures et scooters pour explorer la Tunisie en toute liberté.",
+        discount: "-20%",
+        image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 34.7406,
+        lng: 10.7603
+      },
+      {
+        id: 10,
+        name: "Musée de Kairouan",
+        category: "activities",
+        city: "Kairouan",
+        description: "Découverte du patrimoine culturel et historique de la ville sainte.",
+        discount: "-30%",
+        image: "https://images.unsplash.com/photo-1590595168843-3a3a9a5c7e1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 35.6781,
+        lng: 10.0962
+      },
+      {
+        id: 11,
+        name: "Café des Nattes",
+        category: "restaurants",
+        city: "Sidi Bou Saïd",
+        description: "Café traditionnel avec vue panoramique sur le golfe de Tunis.",
+        discount: "-10%",
+        image: "https://images.unsplash.com/photo-1564997218699-e2f230f4a7e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.8717,
+        lng: 10.3436
+      },
+      {
+        id: 12,
+        name: "Hôtel El Mouradi",
+        category: "hotels",
+        city: "Hammamet",
+        description: "Résort de luxe avec plage privée, golf et spa.",
+        discount: "-18%",
+        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+        lat: 36.4000,
+        lng: 10.6167
+      }
+    ];
+
+    // Initialize variables
+    let userLocation = null;
+    let locationEnabled = false;
+    let currentRadius = 3;
+
+    // Set current year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenuOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    mobileMenuClose.addEventListener('click', () => {
+      mobileMenuOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // Location toggle
+    const locationToggle = document.getElementById('locationToggle');
+    const radiusControl = document.getElementById('radiusControl');
+    const radiusRange = document.getElementById('radiusRange');
+    const radiusValue = document.getElementById('radiusValue');
+
+    locationToggle.addEventListener('click', () => {
+      locationToggle.classList.toggle('active');
+      locationEnabled = locationToggle.classList.contains('active');
+      
+      if (locationEnabled) {
+        radiusControl.style.display = 'flex';
+        getUserLocation();
+      } else {
+        radiusControl.style.display = 'none';
+        userLocation = null;
+        filterPartners();
+      }
+    });
+
+    // Radius range change
+    radiusRange.addEventListener('input', () => {
+      currentRadius = parseFloat(radiusRange.value);
+      radiusValue.textContent = currentRadius;
+      filterPartners();
+    });
+
+    // Get user location
+    function getUserLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            userLocation = {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude
+            };
+            filterPartners();
+          },
+          (error) => {
+            console.error("Error getting location:", error);
+            alert("Impossible d'obtenir votre position. Veuillez activer la géolocalisation.");
+            locationToggle.classList.remove('active');
+            radiusControl.style.display = 'none';
+            locationEnabled = false;
+          }
+        );
+      } else {
+        alert("La géolocalisation n'est pas supportée par votre navigateur.");
+        locationToggle.classList.remove('active');
+        radiusControl.style.display = 'none';
+        locationEnabled = false;
+      }
+    }
+
+    // Calculate distance between two points
+    function calculateDistance(lat1, lng1, lat2, lng2) {
+      const R = 6371; // Radius of the Earth in km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = 
+        Math.sin(dLat/2) * Math.sin(dLat/2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+        Math.sin(dLng/2) * Math.sin(dLng/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      const distance = R * c; // Distance in km
+      return distance;
+    }
+
+    // Filter partners
+    function filterPartners() {
+      const cityFilter = document.getElementById('cityFilter').value;
+      const categoryFilter = document.getElementById('categoryFilter').value;
+      
+      let filteredPartners = partnersData;
+      
+      // Filter by city
+      if (cityFilter !== "Toutes") {
+        filteredPartners = filteredPartners.filter(partner => 
+          partner.city === cityFilter
+        );
+      }
+      
+      // Filter by category
+      if (categoryFilter !== "Toutes") {
+        filteredPartners = filteredPartners.filter(partner => 
+          partner.category === categoryFilter
+        );
+      }
+      
+      // Filter by location if enabled
+      if (locationEnabled && userLocation) {
+        filteredPartners = filteredPartners.filter(partner => {
+          const distance = calculateDistance(
+            userLocation.lat, 
+            userLocation.lng, 
+            partner.lat, 
+            partner.lng
+          );
+          return distance <= currentRadius;
+        });
+      }
+      
+      displayPartners(filteredPartners);
+    }
+
+    // Display partners
+    function displayPartners(partners) {
+      const partnersGrid = document.getElementById('partnersGrid');
+      const noResults = document.getElementById('noResults');
+      
+      partnersGrid.innerHTML = '';
+      
+      if (partners.length === 0) {
+        partnersGrid.style.display = 'none';
+        noResults.style.display = 'block';
+      } else {
+        partnersGrid.style.display = 'grid';
+        noResults.style.display = 'none';
+        
+        partners.forEach(partner => {
+          const partnerCard = createPartnerCard(partner);
+          partnersGrid.appendChild(partnerCard);
+        });
+      }
+    }
+
+    // Create partner card
+    function createPartnerCard(partner) {
+      const card = document.createElement('div');
+      card.className = 'partner-card';
+      
+      card.innerHTML = `
+        <div class="partner-image">
+          <img src="${partner.image}" alt="${partner.name}">
+          <div class="partner-badge">${partner.discount}</div>
+        </div>
+        <div class="partner-content">
+          <h3 class="partner-title">${partner.name}</h3>
+          <div class="partner-category">${getCategoryName(partner.category)}</div>
+          <p class="partner-description">${partner.description}</p>
+          <div class="partner-details">
+            <div class="partner-location">
+              <i class="fas fa-location-dot"></i>
+              <span>${partner.city}</span>
+            </div>
+            <div class="partner-discount">${partner.discount}</div>
+          </div>
+          <div class="partner-actions">
+            <div class="partner-btn partner-btn-primary">Voir l'offre</div>
+            <div class="partner-btn partner-btn-secondary">Détails</div>
+          </div>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // Get category name
+    function getCategoryName(category) {
+      const categoryNames = {
+        'restaurants': 'Restaurants',
+        'hotels': 'Hôtels',
+        'spas': 'Spas & Bien-être',
+        'shops': 'Boutiques',
+        'activities': 'Activités & Loisirs',
+        'transport': 'Transport',
+        'health': 'Santé',
+        'services': 'Services'
+      };
+      return categoryNames[category] || category;
+    }
+
+    // Event listeners for filters
+    document.getElementById('cityFilter').addEventListener('change', filterPartners);
+    document.getElementById('categoryFilter').addEventListener('change', filterPartners);
+
+    // Load saved filters
+    const savedCity = localStorage.getItem('winpass_city') || 'Toutes';
+    const savedCategory = localStorage.getItem('winpass_category') || 'Toutes';
+    
+    document.getElementById('cityFilter').value = savedCity;
+    document.getElementById('categoryFilter').value = savedCategory;
+    
+    // Initial display
+    filterPartners();
+  </script>
+</body>
+</html>

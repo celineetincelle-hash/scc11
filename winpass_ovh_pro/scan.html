@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scanner QR</title><link href="/css/style.css" rel="stylesheet"></head><body>
+<header><div class="container flex flex-between"><div class="logo"><img src="/images/winpass-logo.svg" width="36"> WinPass Tunisia</div><nav><a href="/index.html">Accueil</a><a href="/partners.html">Partenaires</a></nav></div></header>
+<section class="container mt-4 text-center"><h2 class="font-bold mb-4">Scanner votre QR</h2><video id="video" width="300" height="400" style="border:1px solid #1E3A8A;"></video><p class="mt-2">Pointez la caméra vers le QR code</p></section>
+<footer><div class="container">&copy; 2025 WinPass Tunisia</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script>
+const video = document.getElementById('video');
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
+navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{video.srcObject=s;video.play();}).catch(e=>alert('Erreur caméra: '+e));
+function scan(){ if(video.readyState===video.HAVE_ENOUGH_DATA){ canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0,canvas.width,canvas.height);const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);const code=jsQR(imageData.data,imageData.width,imageData.height); if(code){ alert('QR détecté: '+code.data); window.location='/profile.html'; } } requestAnimationFrame(scan); }
+video.addEventListener('play',()=>requestAnimationFrame(scan));
+</script></body></html>

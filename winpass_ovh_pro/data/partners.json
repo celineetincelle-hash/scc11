@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Clinique Avicenne",
+    "city": "Tunis",
+    "category": "doctors",
+    "discount": "5%",
+    "lat": 36.8193,
+    "lng": 10.1658,
+    "address": "4 Rue Mohamed Jemmeli"
+  },
+  {
+    "id": 2,
+    "name": "Clinic El Habib",
+    "city": "Monastir",
+    "category": "doctors",
+    "discount": "5%",
+    "lat": 35.7833,
+    "lng": 10.8333,
+    "address": "Av Avicenne, Monastir"
+  },
+  {
+    "id": 3,
+    "name": "Dr. Amira Zaouali Miled",
+    "city": "Sousse",
+    "category": "doctors",
+    "discount": "10%",
+    "lat": 35.8243,
+    "lng": 10.6317,
+    "address": "Panoram Médical, Sousse"
+  },
+  {
+    "id": 4,
+    "name": "Burger House",
+    "city": "New York",
+    "category": "eat",
+    "discount": "20%",
+    "lat": 40.6948,
+    "lng": -73.9881,
+    "address": "Jay St, Brooklyn"
+  }
+]

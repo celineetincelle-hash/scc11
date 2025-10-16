@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Admin - Gestion des pages</title></head>
+<body>
+<header><nav><a href="../winpass_ovh_pro/index.html">Site</a> | <a href="admin_panel.html">Admin</a></nav></header>
+<main>
+  <h1>Admin - Gestion des pages</h1>
+  <div id="status"></div>
+  <div>
+    <button id="loadList">Charger la liste des pages</button>
+    <ul id="pagesList"></ul>
+  </div>
+  <div id="editor" style="display:none">
+    <h3>Édition: <span id="editingFile"></span></h3>
+    <textarea id="pageContent" style="width:100%;height:400px"></textarea><br>
+    <button id="saveBtn">Enregistrer</button>
+  </div>
+</main>
+<script src="../js/api.js"></script>
+<script>
+document.getElementById('loadList').addEventListener('click', async function(){
+  const status = document.getElementById('status'); status.innerText='Loading...';
+  const r = await apiFetch('/api/admin/pages.php','GET',null,true);
+  status.innerText='';
+  if (!r.success) return alert('Erreur');
+  const ul = document.getElementById('pagesList'); ul.innerHTML='';
+  r.data.forEach(function(fname){
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href='#'; a.innerText = fname;
+    a.addEventListener('click', async function(e){ e.preventDefault();
+      const g = await apiFetch('/api/admin/get_page.php?file='+encodeURIComponent(fname),'GET',null,true);
+      if (!g.success) return alert('Erreur get');
+      document.getElementById('editingFile').innerText = g.data.file;
+      document.getElementById('pageContent').value = g.data.content;
+      document.getElementById('editor').style.display = 'block';
+    });
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+});
+
+document.getElementById('saveBtn').addEventListener('click', async function(){
+  const file = document.getElementById('editingFile').innerText;
+  const content = document.getElementById('pageContent').value;
+  const r = await apiFetch('/api/admin/save_page.php','POST',{file:file, content:content}, true);
+  if (r.success) alert('Enregistré'); else alert('Erreur sauvegarde');
+});
+</script>
+</body>
+</html>

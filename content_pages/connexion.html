@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connexion - WinPass Tunisia</title>
+  <meta name="description" content="Connectez-vous à votre compte WinPass ou créez un nouveau compte pour accéder à toutes les fonctionnalités.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --accent1: #0ea5a4;
+      --accent2: #f0b429;
+      --red-tunisia: #E70013;
+      --dark: #0b1320;
+      --muted: #6b7280;
+      --white: #fff;
+      --card: #ffffff;
+      --shadow: 0 6px 20px rgba(11,19,32,0.08);
+      --shadow-2: 0 10px 30px rgba(11,19,32,0.12);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--dark);
+      background:linear-gradient(180deg,#f7fbfb,#f3f6f7);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .auth-container{
+      width:100%;
+      max-width:1000px;
+      display:flex;
+      box-shadow:var(--shadow-2);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .auth-info{
+      flex:1;
+      background:linear-gradient(135deg,var(--accent1),#0d9488);
+      color:white;
+      padding:60px 40px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .auth-form{
+      flex:1;
+      background:var(--white);
+      padding:40px;
+    }
+    .auth-logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:30px;
+    }
+    .auth-logo i{
+      font-size:24px;
+    }
+    .auth-title{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+    .auth-subtitle{
+      opacity:0.9;
+      margin-bottom:30px;
+      line-height:1.6;
+    }
+    .auth-features{
+      list-style:none;
+    }
+    .auth-features li{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:16px;
+      opacity:0.9;
+    }
+    .auth-features i{
+      font-size:20px;
+    }
+    .form-title{
+      font-size:1.5rem;
+      font-weight:700;
+      margin-bottom:30px;
+      color:var(--dark);
+    }
+    .tabs{
+      display:flex;
+      margin-bottom:30px;
+      border-bottom:1px solid rgba(11,19,32,0.1);
+    }
+    .tab{
+      padding:12px 20px;
+      font-weight:600;
+      color:var(--muted);
+      cursor:pointer;
+      border-bottom:2px solid transparent;
+      transition:all 0.2s;
+    }
+    .tab.active{
+      color:var(--accent1);
+      border-bottom-color:var(--accent1);
+    }
+    .tab-content{
+      display:none;
+    }
+    .tab-content.active{
+      display:block;
+    }
+    .form-group{
+      margin-bottom:20px;
+    }
+    .form-label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:600;
+      color:var(--dark);
+    }
+    .form-input{
+      width:100%;
+      padding:14px 16px;
+      border:1px solid rgba(11,19,32,0.1);
+      border-radius:8px;
+      font-size:1rem;
+      transition:border-color 0.2s;
+    }
+    .form-input:focus{
+      outline:none;
+      border-color:var(--accent1);
+    }
+    .form-check{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+    }
+    .form-check input{
+      width:18px;
+      height:18px;
+      accent-color:var(--accent1);
+    }
+    .form-btn{
+      width:100%;
+      padding:14px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-weight:700;
+      font-size:1rem;
+      cursor:pointer;
+      transition:transform 0.2s;
+    }
+    .form-btn:hover{
+      transform:translateY(-2px);
+    }
+    .form-divider{
+      text-align:center;
+      margin:24px 0;
+      position:relative;
+    }
+    .form-divider::before{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:0;
+      right:0;
+      height:1px;
+      background:rgba(11,19,32,0.1);
+    }
+    .form-divider span{
+      background:var(--white);
+      padding:0 15px;
+      position:relative;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+    .social-login{
+      display:flex;
+      gap:12px;
+      margin-top:20px;
+    }
+    .social-btn{
+      flex:1;
+      padding:12px;
+      border:1px solid rgba(11,19,32,0.1);
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s;
+    }
+    .social-btn:hover{
+      background:rgba(11,19,32,0.05);
+    }
+    .social-btn.facebook{
+      color:#1877f2;
+    }
+    .social-btn.google{
+      color:#ea4335;
+    }
+    .auth-links{
+      text-align:center;
+      margin-top:24px;
+      font-size:0.9rem;
+    }
+    .auth-links a{
+      color:var(--accent1);
+      font-weight:600;
+    }
+    .notification{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:var(--white);
+      padding:16px 20px;
+      border-radius:8px;
+      box-shadow:var(--shadow-2);
+      z-index:1000;
+      display:none;
+      max-width:300px;
+    }
+    .notification.success{
+      border-left:4px solid #10b981;
+    }
+    .notification.error{
+      border-left:4px:#ef4444;
+    }
+    @media(max-width:768px){
+      .auth-container{
+        flex-direction:column;
+      }
+      .auth-info{
+        padding:40px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-info">
+      <div class="auth-logo">
+        <i class="fas fa-passport"></i>
+        <div>
+          <div style="font-size:0.85rem;opacity:0.9">WinPass</div>
+          <div style="font-weight:800;font-size:1.2rem">Tunisia</div>
+        </div>
+      </div>
+      <h1 class="auth-title">Bienvenue sur WinPass</h1>
+      <p class="auth-subtitle">Rejoignez des milliers de voyageurs qui économisent sur leurs séjours en Tunisie avec notre carte de réduction exclusive.</p>
+      <ul class="auth-features">
+        <li><i class="fas fa-check-circle"></i> Jusqu'à 50% de réduction</li>
+        <li><i class="fas fa-check-circle"></i> Accès à 500+ partenaires</li>
+        <li><i class="fas fa-check-circle"></i> Carte digitale immédiate</li>
+        <li><i class="fas fa-check-circle"></i> Annulation facile</li>
+      </ul>
+    </div>
+    
+    <div class="auth-form">
+      <div class="tabs">
+        <div class="tab active" data-tab="login">Connexion</div>
+        <div class="tab" data-tab="register">Inscription</div>
+      </div>
+      
+      <div id="login-tab" class="tab-content active">
+        <h2 class="form-title">Connectez-vous à votre compte</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="votre@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Mot de passe</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="rememberMe">
+            <label for="rememberMe">Se souvenir de moi</label>
+          </div>
+          <button type="submit" class="form-btn">Se connecter</button>
+        </form>
+        
+        <div class="form-divider">
+          <span>OU</span>
+        </div>
+        
+        <div class="social-login">
+          <button class="social-btn facebook">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </button>
+          <button class="social-btn google">
+            <i class="fab fa-google"></i> Google
+          </button>
+        </div>
+        
+        <div class="auth-links">
+          <a href="#" id="forgotPassword">Mot de passe oublié ?</a>
+        </div>
+      </div>
+      
+      <div id="register-tab" class="tab-content">
+        <h2 class="form-title">Créez votre compte WinPass</h2>
+        <form id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="registerName">Nom complet</label>
+            <input type="text" class="form-input" id="registerName" placeholder="Jean Dupont" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerEmail">Email</label>
+            <input type="email" class="form-input" id="registerEmail" placeholder="votre@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerPassword">Mot de passe</label>
+            <input type="password" class="form-input" id="registerPassword" placeholder="••••••••" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirmer le mot de passe</label>
+            <input type="password" class="form-input" id="confirmPassword" placeholder="••••••••" required>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="agreeTerms" required>
+            <label for="agreeTerms">J'accepte les <a href="#">conditions générales</a></label>
+          </div>
+          <button type="submit" class="form-btn">Créer mon compte</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div id="notification" class="notification"></div>
+  
+  <script>
+    // Tab switching
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.dataset.tab;
+        
+        tabs.forEach(t => t.classList.remove('active'));
+        tabContents.forEach(tc => tc.classList.remove('active'));
+        
+        tab.classList.add('active');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      });
+    });
+    
+    // Show notification
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById('notification');
+      notification.textContent = message;
+      notification.className = `notification ${type}`;
+      notification.style.display = 'block';
+      
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    }
+    
+    // Login form
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      // Simulate login
+      if (email && password) {
+        showNotification('Connexion réussie ! Redirection...', 'success');
+        setTimeout(() => {
+          window.location.href = '/profile.html';
+        }, 1500);
+      }
+    });
+    
+    // Register form
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('registerName').value;
+      const email = document.getElementById('registerEmail').value;
+      const password = document.getElementById('registerPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      
+      if (password !== confirmPassword) {
+        showNotification('Les mots de passe ne correspondent pas', 'error');
+        return;
+      }
+      
+      // Simulate registration
+      if (name && email && password) {
+        showNotification('Compte créé avec succès ! Redirection...', 'success');
+        setTimeout(() => {
+          window.location.href = '/profile.html';
+        }, 1500);
+      }
+    });
+    
+    // Forgot password
+    document.getElementById('forgotPassword').addEventListener('click', (e) => {
+      e.preventDefault();
+      showNotification('Un email de réinitialisation a été envoyé', 'success');
+    });
+  </script>
+</body>
+</html>

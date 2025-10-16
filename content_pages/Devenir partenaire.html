@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Devenir Partenaire - WinPass Tunisia</title>
+  <meta name="description" content="Rejoignez le réseau WinPass et attirez plus de clients avec notre programme de partenariat.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --accent1: #0ea5a4;
+      --accent2: #f0b429;
+      --red-tunisia: #E70013;
+      --dark: #0b1320;
+      --muted: #6b7280;
+      --white: #fff;
+      --card: #ffffff;
+      --shadow: 0 6px 20px rgba(11,19,32,0.08);
+      --shadow-2: 0 10px 30px rgba(11,19,32,0.12);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--dark);
+      background:linear-gradient(180deg,#f7fbfb,#f3f6f7);
+      line-height:1.6;
+    }
+    header{
+      position:fixed;left:0;right:0;top:0;height:72px;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 5%;background:rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      box-shadow:var(--shadow);
+      z-index:1000;
+    }
+    .logo{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--dark)}
+    .logo i{color:var(--accent1);font-size:20px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav a.active{color:var(--dark);background:rgba(11,19,32,0.03)}
+    main{
+      margin-top:72px;
+      padding:40px 5%;
+      min-height:calc(100vh - 72px);
+    }
+    .partner-hero{
+      background:linear-gradient(135deg,var(--accent1),#0d9488);
+      border-radius:var(--radius);
+      padding:60px 40px;
+      color:white;
+      text-align:center;
+      margin-bottom:50px;
+    }
+    .partner-hero h1{
+      font-size:2.5rem;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .partner-hero p{
+      font-size:1.2rem;
+      max-width:700px;
+      margin:0 auto 30px;
+      opacity:0.9;
+    }
+    .partner-stats{
+      display:flex;
+      justify-content:center;
+      gap:60px;
+      flex-wrap:wrap;
+    }
+    .stat{
+      text-align:center;
+    }
+    .stat-number{
+      font-size:2.5rem;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    .stat-label{
+      opacity:0.9;
+    }
+    .benefits-section{
+      margin-bottom:60px;
+    }
+    .section-title{
+      font-size:2rem;
+      font-weight:700;
+      text-align:center;
+      margin-bottom:40px;
+      color:var(--dark);
+    }
+    .benefits-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .benefit-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:30px;
+      text-align:center;
+      box-shadow:var(--shadow);
+      transition:transform 0.3s;
+    }
+    .benefit-card:hover{
+      transform:translateY(-10px);
+    }
+    .benefit-icon{
+      width:70px;
+      height:70px;
+      background:linear-gradient(135deg,var(--accent1),#62c2bf);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:28px;
+      margin:0 auto 20px;
+    }
+    .benefit-title{
+      font-size:1.3rem;
+      font-weight:700;
+      margin-bottom:15px;
+      color:var(--dark);
+    }
+    .benefit-description{
+      color:var(--muted);
+    }
+    .process-section{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:50px 40px;
+      margin-bottom:60px;
+    }
+    .process-title{
+      font-size:1.8rem;
+      font-weight:700;
+      text-align:center;
+      margin-bottom:50px;
+      color:var(--dark);
+    }
+    .process-steps{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      max-width:1000px;
+      margin:0 auto;
+    }
+    .step{
+      text-align:center;
+      position:relative;
+    }
+    .step:not(:last-child)::after{
+      content:"";
+      position:absolute;
+      top:35px;
+      right:-20px;
+      width:40px;
+      height:2px;
+      background:var(--accent1);
+    }
+    .step-number{
+      width:70px;
+      height:70px;
+      background:var(--accent1);
+      color:white;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.8rem;
+      font-weight:800;
+      margin:0 auto 20px;
+    }
+    .step-title{
+      font-weight:700;
+      margin-bottom:10px;
+      color:var(--dark);
+    }
+    .step-description{
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+    .requirements-section{
+      margin-bottom:60px;
+    }
+    .requirements-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+      max-width:1000px;
+      margin:0 auto;
+    }
+    .requirement-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:25px;
+      box-shadow:var(--shadow);
+    }
+    .requirement-title{
+      font-weight:700;
+      margin-bottom:15px;
+      color:var(--dark);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .requirement-title i{
+      color:var(--accent1);
+    }
+    .requirement-list{
+      list-style:none;
+    }
+    .requirement-list li{
+      padding:8px 0;
+      border-bottom:1px solid rgba(11,19,32,0.05);
+      color:var(--dark);
+    }
+    .requirement-list li:last-child{
+      border-bottom:none;
+    }
+    .cta-section{
+      background:linear-gradient(135deg,var(--accent2),#e6b800);
+      border-radius:var(--radius);
+      padding:60px 40px;
+      text-align:center;
+      color:var(--dark);
+    }
+    .cta-title{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .cta-description{
+      margin-bottom:30px;
+      max-width:600px;
+      margin:0 auto;
+    }
+    .cta-buttons{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .cta-btn{
+      padding:16px 30px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:all 0.2s;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .cta-btn-primary{
+      background:var(--dark);
+      color:white;
+    }
+    .cta-btn-primary:hover{
+      transform:translateY(-3px);
+    }
+    .cta-btn-secondary{
+      background:white;
+      color:var(--dark);
+      border:2px solid var(--dark);
+    }
+    .cta-btn-secondary:hover{
+      background:rgba(11,19,32,0.05);
+    }
+    .contact-info{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+    .contact-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--dark);
+    }
+    .contact-item i{
+      color:var(--accent1);
+      font-size:1.2rem;
+    }
+    @media(max-width:768px){
+      .partner-hero{
+        padding:40px 20px;
+      }
+      .partner-hero h1{
+        font-size:2rem;
+      }
+      .partner-stats{
+        gap:30px;
+      }
+      .process-steps{
+        grid-template-columns:1fr;
+      }
+      .step:not(:last-child)::after{
+        display:none;
+      }
+      .cta-buttons{
+        flex-direction:column;
+        align-items:center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <i class="fas fa-passport"></i>
+      <div>
+        <div style="font-size:0.85rem;color:var(--muted)">WinPass</div>
+        <div style="font-weight:800;color:var(--dark)">Tunisia</div>
+      </div>
+    </div>
+    <nav>
+      <a href="/index.html">Accueil</a>
+      <a href="/partners.html">Partenaires</a>
+      <a href="/map.html">Carte</a>
+      <a href="/become-partner.html" class="active">Devenir partenaire</a>
+    </nav>
+  </header>
+  
+  <main>
+    <div class="partner-hero">
+      <h1>Devenez Partenaire WinPass</h1>
+      <p>Rejoignez notre réseau de plus de 500 établissements et attirez une clientèle qualifiée avec notre programme de fidélité</p>
+      
+      <div class="partner-stats">
+        <div class="stat">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Partenaires actifs</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Utilisateurs mensuels</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">30%</div>
+          <div class="stat-label">Augmentation du trafic</div>
+        </div>
+      </div>
+    </div>
+    
+    <section class="benefits-section">
+      <h2 class="section-title">Pourquoi devenir partenaire WinPass ?</h2>
+      
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="benefit-title">Atirez plus de clients</h3>
+          <p class="benefit-description">Accédez à notre base de clients qualifiés et augmentez votre visibilité auprès des voyageurs en Tunisie.</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="benefit-title">Augmentez votre chiffre d'affaires</h3>
+          <p class="benefit-description">Nos partenaires constatent en moyenne une augmentation de 30% de leur fréquentation après avoir rejoint WinPass.</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-bullhorn"></i>
+          </div>
+          <h3 class="benefit-title">Marketing inclus</h3>
+          <p class="benefit-description">Bénéficiez de notre marketing digital, de nos campagnes et de notre présence sur les réseaux sociaux sans coût supplémentaire.</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="benefit-title">Outils digitaux</h3>
+          <p class="benefit-description">Accédez à notre tableau de bord partenaire pour suivre vos performances et analyser l'impact de votre participation.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="process-section">
+      <h2 class="process-title">Comment ça marche ?</h2>
+      
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Candidature</h3>
+          <p class="step-description">Remplissez notre formulaire de candidature avec les informations sur votre établissement.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Validation</h3>
+          <p class="step-description">Notre équipe étudie votre dossier et vous contacte sous 48h pour discuter des détails.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Intégration</h3>
+          <p class="step-description">Nous vous aidons à définir vos offres et à intégrer WinPass dans votre processus.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3 class="step-title">Lancement</h3>
+          <p class="step-description">Vous êtes officiellement partenaire et commencez à recevoir nos clients dès le premier jour.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="requirements-section">
+      <h2 class="section-title">Critères d'éligibilité</h2>
+      
+      <div class="requirements-grid">
+        <div class="requirement-card">
+          <h3 class="requirement-title">
+            <i class="fas fa-utensils"></i>
+            Restaurants & Cafés
+          </h3>
+          <ul class="requirement-list">
+            <li>Note minimale de 4/5 sur Google</li>
+            <li>Capacité d'accueil d'au moins 20 couverts</li>
+            <li>Situation dans une zone touristique</li>
+            <li>Proposition d'offres attractives</li>
+          </ul>
+        </div>
+        
+        <div class="requirement-card">
+          <h3 class="requirement-title">
+            <i class="fas fa-bed"></i>
+            Hôtels & Résidences
+          </h3>
+          <ul class="requirement-list">
+            <li>Classification minimale de 3 étoiles</li>
+            <li>Au moins 10 chambres disponibles</li>
+            <li>Service client de qualité</li>
+            <li>Localisation privilégiée</li>
+          </ul>
+        </div>
+        
+        <div class="requirement-card">
+          <h3 class="requirement-title">
+            <i class="fas fa-spa"></i>
+            Spas & Bien-être
+          </h3>
+          <ul class="requirement-list">
+            <li>Équipements professionnels certifiés</li>
+            <li>Personnel qualifié</li>
+            <li>Ambiance soignée</li>
+            <li>Services complémentaires</li>
+          </ul>
+        </div>
+        
+        <div class="requirement-card">
+          <h3 class="requirement-title">
+            <i class="fas fa-ticket-alt"></i>
+            Activités & Loisirs
+          </h3>
+          <ul class="requirement-list">
+            <li>Attrait touristique reconnu</li>
+            <li>Bonnes critiques des visiteurs</li>
+            <li>Capacité d'accueil suffisante</li>
+            <li>Sécurité et qualité</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <section class="cta-section">
+      <h2 class="cta-title">Prêt à rejoindre le réseau WinPass ?</h2>
+      <p class="cta-description">Remplissez notre formulaire de candidature et rejoignez les meilleurs établissements de Tunisie</p>
+      
+      <div class="cta-buttons">
+        <button class="cta-btn cta-btn-primary">
+          <i class="fas fa-paper-plane"></i>
+          Postuler maintenant
+        </button>
+        <button class="cta-btn cta-btn-secondary">
+          <i class="fas fa-info-circle"></i>
+          En savoir plus
+        </button>
+      </div>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>partners@winpass.tn</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+216 71 123 456</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <script>
+    // CTA button actions
+    document.querySelector('.cta-btn-primary').addEventListener('click', () => {
+      alert('Redirection vers le formulaire de candidature...');
+    });
+    
+    document.querySelector('.cta-btn-secondary').addEventListener('click', () => {
+      alert('Redirection vers la page d\'information détaillée...');
+    });
+  </script>
+</body>
+</html>
