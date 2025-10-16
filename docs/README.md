@@ -1,0 +1,1 @@
+# WinPass Refonte\n\nContenu dynamic via JSON in content_pages/. Upload to PHP 8+ host.

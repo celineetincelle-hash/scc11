@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Profil - WinPass Tunisia</title>
+  <meta name="description" content="Gérez votre profil WinPass, consultez l'état de votre abonnement et générez votre QR code personnel.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* -------------------------
+       Reset & Fonts
+       ------------------------- */
+    :root{
+      --accent1: #0ea5a4; /* turquoise */
+      --accent2: #f0b429; /* gold */
+      --red-tunisia: #E70013;
+      --dark: #0b1320;
+      --muted: #6b7280;
+      --white: #fff;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 20px rgba(11,19,32,0.08);
+      --shadow-2: 0 10px 30px rgba(11,19,32,0.12);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--dark);
+      background:linear-gradient(180deg,#f7fbfb,#f3f6f7);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* -------------------------
+       Header
+       ------------------------- */
+    header{
+      position:fixed;left:0;right:0;top:0;height:72px;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 5%;background:rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      box-shadow:var(--shadow);
+      z-index:1000;
+    }
+    .logo{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--dark)}
+    .logo i{color:var(--accent1);font-size:20px}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav a.active{color:var(--dark);background:rgba(11,19,32,0.03)}
+    .btn-login{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:var(--white);padding:8px 16px;border-radius:10px;font-weight:700}
+    .menu-toggle{display:none;font-size:20px;color:var(--dark);cursor:pointer}
+
+    /* -------------------------
+       Mobile Menu Overlay
+       ------------------------- */
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-menu {
+      background: var(--white);
+      width: 85%;
+      max-width: 320px;
+      border-radius: var(--radius);
+      padding: 30px;
+      transform: translateY(30px);
+      transition: transform 0.3s ease;
+      box-shadow: var(--shadow-2);
+    }
+    .mobile-menu-overlay.active .mobile-menu {
+      transform: translateY(0);
+    }
+    .mobile-menu-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+    .mobile-menu .btn-login {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* -------------------------
+       Main Content
+       ------------------------- */
+    main {
+      margin-top: 72px;
+      padding: 40px 5%;
+      min-height: calc(100vh - 72px);
+    }
+
+    /* -------------------------
+       Profile Section
+       ------------------------- */
+    .profile-section {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .profile-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .profile-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .profile-subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* -------------------------
+       Card Status Widget
+       ------------------------- */
+    .card-status-widget {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-2);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-status-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .card-status-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .card-status-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .badge-active {
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: white;
+    }
+    .badge-expiring {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: white;
+    }
+    .badge-expired {
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      color: white;
+    }
+    .card-status-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .status-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .status-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .status-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .card-status-progress {
+      margin-bottom: 16px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .progress-bar {
+      height: 8px;
+      background: rgba(11,19,32,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent1), #0d9488);
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+    .countdown {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-top: 16px;
+    }
+    .countdown-value {
+      color: var(--red-tunisia);
+    }
+
+    /* -------------------------
+       User Info Card
+       ------------------------- */
+    .user-info-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    .user-info-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .user-details h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .user-details p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .user-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .user-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .user-info-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .user-info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* -------------------------
+       QR Code Section
+       ------------------------- */
+    .qr-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .qr-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .qr-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .qr-code {
+      padding: 16px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    .qr-description {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .qr-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .qr-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .qr-btn-primary {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: white;
+    }
+    .qr-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(14,165,164,0.3);
+    }
+    .qr-btn-secondary {
+      background: rgba(11,19,32,0.05);
+      color: var(--dark);
+      border: 1px solid rgba(11,19,32,0.1);
+    }
+    .qr-btn-secondary:hover {
+      background: rgba(11,19,32,0.1);
+    }
+
+    /* -------------------------
+       User Form Section
+       ------------------------- */
+    .user-form-section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    .form-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.9rem;
+    }
+    .form-input {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(11,19,32,0.1);
+      font-size: 1rem;
+      color: var(--dark);
+      transition: border-color 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent1);
+    }
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    .form-btn {
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .form-btn-primary {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: white;
+    }
+    .form-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(14,165,164,0.3);
+    }
+    .form-btn-secondary {
+      background: rgba(11,19,32,0.05);
+      color: var(--dark);
+      border: 1px solid rgba(11,19,32,0.1);
+    }
+    .form-btn-secondary:hover {
+      background: rgba(11,19,32,0.1);
+    }
+
+    /* -------------------------
+       Renew Section
+       ------------------------- */
+    .renew-section {
+      background: linear-gradient(135deg, var(--accent1), #0d9488);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-2);
+      color: white;
+      text-align: center;
+    }
+    .renew-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .renew-description {
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+    .renew-btn {
+      background: white;
+      color: var(--accent1);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .renew-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* -------------------------
+       Footer
+       ------------------------- */
+    footer{background:linear-gradient(180deg,#031627 0%, #04293a 100%);color:#d6e6ea;padding:48px 5%}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;max-width:1200px;margin:0 auto}
+    .footer h4{color:#fff;margin-bottom:12px}
+    .footer p, .footer li{color:#b8cbd1;font-size:0.95rem}
+    .footer a{color:#cfeaf1}
+    .socials{display:flex;gap:8px;margin-top:12px}
+    .socials a{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.06);display:inline-flex;align-items:center;justify-content:center;color:#fff}
+    .copy{margin-top:20px;text-align:center;color:#97b9c4;font-size:0.95rem}
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media (max-width:768px){
+      .menu-toggle{display:block}
+      nav a{display:none}
+      .card-status-details,
+      .user-info-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-actions,
+      .form-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-passport"></i>
+      <div>
+        <div style="font-size:0.85rem;color:var(--muted)">WinPass</div>
+        <div style="font-weight:800;color:var(--dark)">Tunisia</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="/index.html">Accueil</a>
+      <a href="/partners.html">Partenaires</a>
+      <a href="/map.html">Carte</a>
+      <a href="/profile.html" class="active">Profil</a>
+      <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-menu">
+      <i class="fas fa-times mobile-menu-close" id="mobileMenuClose"></i>
+      <a href="/index.html">Accueil</a>
+      <a href="/partners.html">Partenaires</a>
+      <a href="/map.html">Carte</a>
+      <a href="/profile.html" class="active">Profil</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <section class="profile-section">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <h1 class="profile-title">Mon Profil WinPass</h1>
+        <p class="profile-subtitle">Gérez votre abonnement et accédez à vos avantages</p>
+      </div>
+
+      <!-- Card Status Widget -->
+      <div class="card-status-widget">
+        <div class="card-status-header">
+          <h3 class="card-status-title">État de votre carte</h3>
+          <div class="card-status-badge badge-active" id="statusBadge">Abonnement actif</div>
+        </div>
+        
+        <div class="card-status-details">
+          <div class="status-detail">
+            <div class="status-label">Date d'activation</div>
+            <div class="status-value" id="activationDate">--/--/----</div>
+          </div>
+          <div class="status-detail">
+            <div class="status-label">Date d'expiration</div>
+            <div class="status-value" id="expirationDate">--/--/----</div>
+          </div>
+        </div>
+        
+        <div class="card-status-progress">
+          <div class="progress-label">
+            <span>Période d'utilisation</span>
+            <span id="progressPercentage">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        
+        <div class="countdown" id="countdown">
+          Votre abonnement expire dans : <span class="countdown-value">-- jours -- heures -- minutes</span>
+        </div>
+      </div>
+
+      <!-- User Info Card -->
+      <div class="user-info-card">
+        <div class="user-info-header">
+          <div class="user-avatar" id="userAvatar">--</div>
+          <div class="user-details">
+            <h3 id="userName">Nom Prénom</h3>
+            <p>Membre WinPass</p>
+          </div>
+        </div>
+        
+        <div class="user-info-grid">
+          <div class="user-info-item">
+            <div class="user-info-label">Nom</div>
+            <div class="user-info-value" id="lastName">--</div>
+          </div>
+          <div class="user-info-item">
+            <div class="user-info-label">Prénom</div>
+            <div class="user-info-value" id="firstName">--</div>
+          </div>
+          <div class="user-info-item">
+            <div class="user-info-label">Date d'inscription</div>
+            <div class="user-info-value" id="registrationDate">--/--/----</div>
+          </div>
+          <div class="user-info-item">
+            <div class="user-info-label">ID Utilisateur</div>
+            <div class="user-info-value" id="userId">--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Code Section -->
+      <div class="qr-section">
+        <h3 class="qr-title">Votre QR Code WinPass</h3>
+        <div class="qr-container">
+          <div class="qr-code">
+            <canvas id="qrCanvas" width="200" height="200"></canvas>
+          </div>
+        </div>
+        <p class="qr-description">Présentez ce QR code aux partenaires pour bénéficier de vos réductions</p>
+        <div class="qr-actions">
+          <button class="qr-btn qr-btn-primary" id="downloadQR">
+            <i class="fas fa-download"></i> Télécharger
+          </button>
+          <button class="qr-btn qr-btn-secondary" id="shareQR">
+            <i class="fas fa-share-alt"></i> Partager
+          </button>
+        </div>
+      </div>
+
+      <!-- User Form Section -->
+      <div class="user-form-section">
+        <h3 class="form-title">Générer votre QR Code</h3>
+        <form id="userForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="formFirstName">Prénom</label>
+              <input type="text" class="form-input" id="formFirstName" placeholder="Entrez votre prénom" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formLastName">Nom</label>
+              <input type="text" class="form-input" id="formLastName" placeholder="Entrez votre nom" required>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="formEmail">Email</label>
+              <input type="email" class="form-input" id="formEmail" placeholder="Entrez votre email" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="form-btn form-btn-secondary" id="resetForm">Réinitialiser</button>
+            <button type="submit" class="form-btn form-btn-primary">Générer mon QR Code</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Renew Section -->
+      <div class="renew-section">
+        <h3 class="renew-title">Renouveler votre abonnement</h3>
+        <p class="renew-description">Prolongez votre abonnement WinPass pour continuer à bénéficier de réductions exclusives</p>
+        <button class="renew-btn" id="renewBtn">
+          <i class="fas fa-sync-alt"></i> Renouveler maintenant
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid footer">
+      <div>
+        <h4>À propos de WinPass</h4>
+        <p>WinPass Tunisia offre une carte de réduction destinée aux voyageurs souhaitant profiter des meilleurs établissements en Tunisie — hôtels, restaurants, spas et loisirs.</p>
+        <div class="socials" aria-label="Réseaux sociaux">
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Liens rapides</h4>
+        <ul style="list-style:none;padding:0">
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Nos partenaires</a></li>
+          <li><a href="#">Devenir partenaire</a></li>
+          <li><a href="#">Boutique</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul style="list-style:none;padding:0">
+          <li><i class="fas fa-map-marker-alt"></i>&nbsp; Avenue Habib Bourguiba, Tunis</li>
+          <li><i class="fas fa-phone"></i>&nbsp; +216 71 123 456</li>
+          <li><i class="fas fa-envelope"></i>&nbsp; contact@winpass.tn</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copy">
+      &copy; <span id="year"></span> WinPass Tunisia — Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.0/dist/qrious.min.js"></script>
+  <script>
+    // User data management
+    let userData = {
+      firstName: '',
+      lastName: '',
+      email: '',
+      registrationDate: null,
+      expirationDate: null
+    };
+
+    // Load user data from localStorage
+    function loadUserData() {
+      const savedData = localStorage.getItem('winpass_user');
+      if (savedData) {
+        userData = JSON.parse(savedData);
+        updateUI();
+      }
+    }
+
+    // Save user data to localStorage
+    function saveUserData() {
+      localStorage.setItem('winpass_user', JSON.stringify(userData));
+    }
+
+    // Update UI with user data
+    function updateUI() {
+      if (userData.firstName && userData.lastName) {
+        // Update user info
+        document.getElementById('firstName').textContent = userData.firstName;
+        document.getElementById('lastName').textContent = userData.lastName;
+        document.getElementById('userName').textContent = `${userData.firstName} ${userData.lastName}`;
+        document.getElementById('userAvatar').textContent = `${userData.firstName.charAt(0)}${userData.lastName.charAt(0)}`;
+        
+        // Update dates
+        if (userData.registrationDate) {
+          const regDate = new Date(userData.registrationDate);
+          document.getElementById('registrationDate').textContent = formatDate(regDate);
+          document.getElementById('activationDate').textContent = formatDate(regDate);
+        }
+        
+        if (userData.expirationDate) {
+          const expDate = new Date(userData.expirationDate);
+          document.getElementById('expirationDate').textContent = formatDate(expDate);
+          
+          // Update countdown
+          updateCountdown(expDate);
+          
+          // Update progress bar
+          updateProgressBar(regDate, expDate);
+          
+          // Update status badge
+          updateStatusBadge(expDate);
+        }
+        
+        // Generate QR code
+        generateQRCode();
+      }
+    }
+
+    // Format date to DD/MM/YYYY
+    function formatDate(date) {
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const year = date.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+
+    // Update countdown timer
+    function updateCountdown(expirationDate) {
+      function update() {
+        const now = new Date();
+        const diff = expirationDate - now;
+        
+        if (diff <= 0) {
+          document.getElementById('countdown').innerHTML = 'Votre abonnement a <span class="countdown-value">expiré</span>';
+          return;
+        }
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        
+        document.getElementById('countdown').innerHTML = 
+          `Votre abonnement expire dans : <span class="countdown-value">${days} jours ${hours} heures ${minutes} minutes</span>`;
+      }
+      
+      update();
+      setInterval(update, 60000); // Update every minute
+    }
+
+    // Update progress bar
+    function updateProgressBar(startDate, endDate) {
+      const now = new Date();
+      const total = endDate - startDate;
+      const elapsed = now - startDate;
+      const percentage = Math.min(100, Math.max(0, (elapsed / total) * 100));
+      
+      document.getElementById('progressFill').style.width = `${percentage}%`;
+      document.getElementById('progressPercentage').textContent = `${Math.round(percentage)}%`;
+    }
+
+    // Update status badge
+    function updateStatusBadge(expirationDate) {
+      const now = new Date();
+      const diff = expirationDate - now;
+      const daysLeft = Math.floor(diff / (1000 * 60 * 60 * 24));
+      
+      const badge = document.getElementById('statusBadge');
+      
+      if (diff <= 0) {
+        badge.textContent = 'Abonnement expiré';
+        badge.className = 'card-status-badge badge-expired';
+      } else if (daysLeft <= 7) {
+        badge.textContent = 'Expire bientôt';
+        badge.className = 'card-status-badge badge-expiring';
+      } else {
+        badge.textContent = 'Abonnement actif';
+        badge.className = 'card-status-badge badge-active';
+      }
+    }
+
+    // Generate QR code
+    function generateQRCode() {
+      if (userData.firstName && userData.lastName) {
+        const qrValue = `WINPASS-${userData.firstName}-${userData.lastName}-${userData.registrationDate}`;
+        new QRious({
+          element: document.getElementById('qrCanvas'),
+          value: qrValue,
+          size: 200
+        });
+      }
+    }
+
+    // Form submission
+    document.getElementById('userForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const firstName = document.getElementById('formFirstName').value.trim();
+      const lastName = document.getElementById('formLastName').value.trim();
+      const email = document.getElementById('formEmail').value.trim();
+      
+      if (firstName && lastName && email) {
+        // Update user data
+        userData.firstName = firstName;
+        userData.lastName = lastName;
+        userData.email = email;
+        
+        // Set dates if not already set
+        if (!userData.registrationDate) {
+          userData.registrationDate = new Date().toISOString();
+          userData.expirationDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(); // 30 days from now
+        }
+        
+        // Save and update UI
+        saveUserData();
+        updateUI();
+        
+        // Show success message
+        showNotification('QR Code généré avec succès !', 'success');
+      }
+    });
+
+    // Reset form
+    document.getElementById('resetForm').addEventListener('click', function() {
+      document.getElementById('userForm').reset();
+    });
+
+    // Download QR code
+    document.getElementById('downloadQR').addEventListener('click', function() {
+      const canvas = document.getElementById('qrCanvas');
+      const link = document.createElement('a');
+      link.download = `winpass-qr-${userData.firstName}-${userData.lastName}.png`;
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+
+    // Share QR code
+    document.getElementById('shareQR').addEventListener('click', function() {
+      if (navigator.share) {
+        const canvas = document.getElementById('qrCanvas');
+        canvas.toBlob(blob => {
+          const file = new File([blob], 'winpass-qr.png', { type: 'image/png' });
+          navigator.share({
+            title: 'Mon QR Code WinPass',
+            text: 'Voici mon QR Code WinPass',
+            files: [file]
+          });
+        });
+      } else {
+        showNotification('Le partage n\'est pas supporté sur votre navigateur', 'error');
+      }
+    });
+
+    // Renew subscription
+    document.getElementById('renewBtn').addEventListener('click', function() {
+      // Extend expiration date by 30 days
+      const currentExpiration = new Date(userData.expirationDate);
+      const newExpiration = new Date(Math.max(currentExpiration, new Date()));
+      newExpiration.setDate(newExpiration.getDate() + 30);
+      
+      userData.expirationDate = newExpiration.toISOString();
+      saveUserData();
+      updateUI();
+      
+      showNotification('Abonnement renouvelé avec succès !', 'success');
+    });
+
+    // Show notification
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+        color: white;
+        padding: 16px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        font-weight: 600;
+        max-width: 300px;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transition = 'opacity 0.3s';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenuOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    mobileMenuClose.addEventListener('click', () => {
+      mobileMenuOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUserData();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

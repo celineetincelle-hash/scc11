@@ -1,0 +1,1 @@
+</main><footer class="site-footer"><div class="container footer-inner"><p>© <?= date('Y') ?> WinPass. Tous droits réservés.</p></div></footer></body></html>

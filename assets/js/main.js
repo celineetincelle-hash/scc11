@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded', function(){const btn=document.querySelector('.nav-toggle');const nav=document.querySelector('.nav ul');if(btn){btn.addEventListener('click',()=>{nav.style.display=nav.style.display==='block'?'':'block'});}});

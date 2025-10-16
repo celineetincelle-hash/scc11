@@ -1,0 +1,10 @@
+:root{--bg:#ffffff;--text:#111827;--muted:#6b7280;--accent:#0066ff;--container:1100px}
+@media (prefers-color-scheme: dark){:root{--bg:#0b1220;--text:#e6eef8;--muted:#9aa9bb;--accent:#3894ff}}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial}
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+.site-header{border-bottom:1px solid rgba(0,0,0,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.6), transparent)}
+.logo{font-weight:700;text-decoration:none;color:var(--text)}
+.nav ul{list-style:none;display:flex;gap:1rem;padding:0;margin:0}
+.content-area{padding:2rem 0}
+.card{background:rgba(0,0,0,0.03);padding:1rem;border-radius:12px}
+@media (max-width:900px){.nav ul{display:none}}
